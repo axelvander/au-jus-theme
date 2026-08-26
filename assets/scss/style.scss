@@ -1,0 +1,24 @@
+@charset 'utf-8';
+
+/*!
+Theme Name: Pixy Theme Child
+Theme URI: https://bslthemes.com/
+Author: bslthemes
+Author URI: https://themeforest.net/user/bslthemes
+Description: Pixy - Creative Portfolio WordPress Theme
+Version: 1.0.0
+License: General Public License
+License URI: http://www.gnu.org/licenses/gpl.html
+Template: pixy-theme
+Text Domain: pixy-theme-child
+Tags: full-width-template, editor-style, featured-images, sticky-post, threaded-comments, translation-ready, theme-options
+*/
+
+@import 'scss/abstracts/colors';
+@import 'scss/abstracts/mixins';
+@import 'scss/abstracts/typography';
+@import 'scss/breakpoints/styles';
+@import 'scss/breakpoints/styles_mobile_wide';
+@import 'scss/breakpoints/styles_tablet';
+@import 'scss/breakpoints/styles_desktop';
+@import 'scss/breakpoints/styles_misc';

@@ -1,0 +1,45 @@
+/*!
+Theme Name: Pixy Theme Child
+Theme URI: https://bslthemes.com/
+Author: bslthemes
+Author URI: https://themeforest.net/user/bslthemes
+Description: Pixy - Creative Portfolio WordPress Theme
+Version: 1.0.0
+License: General Public License
+License URI: http://www.gnu.org/licenses/gpl.html
+Template: pixy-theme
+Text Domain: pixy-theme-child
+Tags: full-width-template, editor-style, featured-images, sticky-post, threaded-comments, translation-ready, theme-options
+*/
+/* 1. Global Browser Support (Firefox & Modern Standards) */
+html, body {
+  overflow-y: scroll !important;
+  scrollbar-width: auto !important; /* Force standard width */
+  scrollbar-color: #888888 #f1f1f1 !important; /* Thumb color (Gray) then Track color (Light Gray) */
+}
+
+/* 2. WebKit Browsers (Chrome, Safari, Edge, Opera) */
+/* Force the entire scrollbar to be visible and defined */
+::-webkit-scrollbar {
+  width: 12px !important;
+  display: block !important;
+}
+
+/* Force the track background to show */
+::-webkit-scrollbar-track {
+  background: #f1f1f1 !important;
+  display: block !important;
+}
+
+/* FORCE THE DRAGGABLE THUMB TO SHOW */
+::-webkit-scrollbar-thumb {
+  background-color: #888888 !important; /* Visible gray color */
+  border-radius: 6px !important; /* Rounded edges */
+  border: 2px solid #f1f1f1 !important; /* Creates breathing room around the thumb */
+  display: block !important;
+}
+
+/* Add a hover effect so users see it respond */
+::-webkit-scrollbar-thumb:hover {
+  background-color: #555555 !important; /* Darker gray on hover */
+}

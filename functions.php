@@ -33,3 +33,31 @@ function pixy_child_stylesheets() {
   }
 }
 add_action( 'wp_enqueue_scripts', 'pixy_child_stylesheets' );
+
+/**
+ * Re-bind the portfolio grid's "open in lightbox" cards after the Scroll pagination
+ * appends more of them via AJAX (portfolio-infinite-scroll-el.js never does this itself)
+ */
+function pixy_child_lightbox_infinite_scroll_fix() {
+	$version = wp_get_theme()->get( 'Version' );
+	wp_enqueue_script( 'pixy-child-lightbox-infinite-scroll-fix', get_stylesheet_directory_uri() . '/assets/js/lightbox-infinite-scroll-fix.js', array( 'jquery', 'magnific-popup' ), $version, true );
+}
+add_action( 'wp_enqueue_scripts', 'pixy_child_lightbox_infinite_scroll_fix' );
+
+/**
+ * The real aspect ratio (as a CSS aspect-ratio value) of an ACF oEmbed field's rendered
+ * <iframe> markup, read from the width/height oEmbed already put on it. Used to size video
+ * containers to match instead of assuming every embed is 16:9.
+ */
+function pixy_child_embed_aspect_ratio( $embed_html ) {
+	if ( $embed_html && preg_match( '/width="(\d+)"/', $embed_html, $w ) && preg_match( '/height="(\d+)"/', $embed_html, $h ) && (int) $h[1] > 0 ) {
+		return (int) $w[1] . ' / ' . (int) $h[1];
+	}
+	return '';
+}
+
+// Register the [what_year_is_it] shortcode
+function what_year_is_it_func() {
+    return date('Y');
+}
+add_shortcode('what_year_is_it', 'what_year_is_it_func');

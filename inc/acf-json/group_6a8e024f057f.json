@@ -1,0 +1,137 @@
+{
+    "key": "group_6a8e024f057f",
+    "title": "Portfolio Videos",
+    "fields": [
+        {
+            "key": "field_6a8e024b7eaf",
+            "label": "Videos",
+            "name": "portfolio_videos",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "Add one or more videos for this project. Mark one as the featured video — it plays in the lightbox instead of the featured image when this item is clicked on the Portfolio page.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "pagination": 0,
+            "min": 0,
+            "max": 0,
+            "collapsed": "",
+            "button_label": "Add Video",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_6a8e024c3be6",
+                    "label": "Video",
+                    "name": "video",
+                    "aria-label": "",
+                    "type": "oembed",
+                    "instructions": "Paste a YouTube or Vimeo URL.",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "embed_size": {
+                        "width": "",
+                        "height": ""
+                    },
+                    "parent_repeater": "field_6a8e024b7eaf"
+                },
+                {
+                    "key": "field_6a8ef1c77cd2",
+                    "label": "Title",
+                    "name": "title",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_6a8e024b7eaf"
+                },
+                {
+                    "key": "field_6a8ef1c86d23",
+                    "label": "Description",
+                    "name": "description",
+                    "aria-label": "",
+                    "type": "textarea",
+                    "instructions": "What was Daisy's role on this video?",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "rows": 3,
+                    "new_lines": "",
+                    "parent_repeater": "field_6a8e024b7eaf"
+                },
+                {
+                    "key": "field_6a8e024d3746",
+                    "label": "Featured Video",
+                    "name": "is_featured",
+                    "aria-label": "",
+                    "type": "true_false",
+                    "instructions": "Show this video in the Portfolio grid lightbox.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "message": "",
+                    "default_value": 0,
+                    "ui": 1,
+                    "ui_on_text": "",
+                    "ui_off_text": "",
+                    "parent_repeater": "field_6a8e024b7eaf"
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "portfolio"
+            },
+            {
+                "param": "post_taxonomy",
+                "operator": "==",
+                "value": "portfolio_categories:video"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1787368000
+}

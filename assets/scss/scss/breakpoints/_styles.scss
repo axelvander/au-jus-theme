@@ -1,0 +1,119 @@
+
+
+/* 1. Global Browser Support (Firefox & Modern Standards) */
+html, body {
+    overflow-y: scroll !important;
+    scrollbar-width: auto !important; /* Force standard width */
+    scrollbar-color: #888888 #f1f1f1 !important; /* Thumb color (Gray) then Track color (Light Gray) */
+}
+
+/* 2. WebKit Browsers (Chrome, Safari, Edge, Opera) */
+/* Force the entire scrollbar to be visible and defined */
+::-webkit-scrollbar {
+    width: 12px !important;
+    display: block !important;
+}
+
+/* Force the track background to show */
+::-webkit-scrollbar-track {
+    background: #f1f1f1 !important;
+    display: block !important;
+}
+
+/* FORCE THE DRAGGABLE THUMB TO SHOW */
+::-webkit-scrollbar-thumb {
+    background-color: #888888 !important; /* Visible gray color */
+    border-radius: 6px !important;       /* Rounded edges */
+    border: 2px solid #f1f1f1 !important; /* Creates breathing room around the thumb */
+    display: block !important;
+}
+
+/* Add a hover effect so users see it respond */
+::-webkit-scrollbar-thumb:hover {
+    background-color: #555555 !important; /* Darker gray on hover */
+}
+
+/* Portfolio grid "open in lightbox" content popup */
+.pixy-lightbox-inline {
+    max-width: 900px;
+    width: 90%;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.pixy-lightbox-inline-image {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.pixy-lightbox-inline-body {
+    padding: 30px 40px 18px;
+}
+
+.pixy-lightbox-inline-title {
+    margin: 0 0 15px;
+}
+
+.pixy-lightbox-inline-content {
+    margin: 0 0 15px;
+
+    p {
+        margin: 0 0 10px;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+}
+
+.pixy-lightbox-inline-cta {
+    text-align: center;
+    margin: 30px 0 15px;
+}
+
+.pixy-lightbox-inline-video {
+    aspect-ratio: 16 / 9; /* fallback if the embed's real ratio couldn't be read */
+
+    iframe {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+}
+
+/* Single portfolio page: video list for the Video category items */
+.pixy-single-video-list {
+    margin-top: 40px;
+}
+
+.pixy-single-video-item {
+    margin-bottom: 50px;
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+}
+
+.pixy-single-video-embed {
+    aspect-ratio: 16 / 9; /* fallback if the embed's real ratio couldn't be read */
+
+    iframe {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+}
+
+.pixy-single-video-title {
+    margin: 15px 0 0;
+}
+
+.pixy-single-video-description {
+    margin: 8px 0 0;
+}
+
