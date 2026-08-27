@@ -17,6 +17,12 @@ function pixy_child_stylesheets() {
   $child_style = 'pixy-child-style';
   $rtl_style = 'pixy-rtl';
   $version = wp_get_theme()->get('Version');
+  // Bust caches automatically on every deploy: key the child stylesheet's version
+  // to its own file modified time instead of the static theme header version,
+  // which never changes and was causing browsers/server caches to serve a stale
+  // style.css after deploys.
+  $child_style_file = get_stylesheet_directory() . '/style.css';
+  $child_style_version = file_exists( $child_style_file ) ? filemtime( $child_style_file ) : $version;
 
   // Load the main stylesheet
   wp_enqueue_style( $parent_style, get_template_directory_uri() . '/style.css', $parent_dep );
@@ -26,10 +32,10 @@ function pixy_child_stylesheets() {
 	wp_enqueue_style( $rtl_style, get_template_directory_uri() . '/rtl.css', array( $parent_style ), $version );
 
 	// Load the child stylesheet
-	wp_enqueue_style( $child_style, get_stylesheet_directory_uri() . '/style.css', array( $parent_style, $rtl_style ), $version );
+	wp_enqueue_style( $child_style, get_stylesheet_directory_uri() . '/style.css', array( $parent_style, $rtl_style ), $child_style_version );
   } else {
 	// Load the child stylesheet
-	wp_enqueue_style( $child_style, get_stylesheet_directory_uri() . '/style.css', array( $parent_style ), $version );
+	wp_enqueue_style( $child_style, get_stylesheet_directory_uri() . '/style.css', array( $parent_style ), $child_style_version );
   }
 }
 add_action( 'wp_enqueue_scripts', 'pixy_child_stylesheets' );
@@ -39,7 +45,8 @@ add_action( 'wp_enqueue_scripts', 'pixy_child_stylesheets' );
  * appends more of them via AJAX (portfolio-infinite-scroll-el.js never does this itself)
  */
 function pixy_child_lightbox_infinite_scroll_fix() {
-	$version = wp_get_theme()->get( 'Version' );
+	$file = get_stylesheet_directory() . '/assets/js/lightbox-infinite-scroll-fix.js';
+	$version = file_exists( $file ) ? filemtime( $file ) : wp_get_theme()->get( 'Version' );
 	wp_enqueue_script( 'pixy-child-lightbox-infinite-scroll-fix', get_stylesheet_directory_uri() . '/assets/js/lightbox-infinite-scroll-fix.js', array( 'jquery', 'magnific-popup' ), $version, true );
 }
 add_action( 'wp_enqueue_scripts', 'pixy_child_lightbox_infinite_scroll_fix' );

@@ -117,3 +117,14 @@ html, body {
     margin: 8px 0 0;
 }
 
+/* Hide this container on the Contact page only. It's part of the shared footer
+   (Elementor template #339) and renders on every page, so it can't be targeted
+   by its own class alone -- page-id-1100 is WordPress's Contact page ID. */
+.page-id-1100 .elementor-element-a2ddc13 {
+    display: none !important;
+}
+
+.mil-counter-item {
+    padding-top: 10px;
+    padding-bottom: 66px;
+}
