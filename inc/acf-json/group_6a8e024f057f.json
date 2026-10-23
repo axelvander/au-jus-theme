@@ -3,6 +3,26 @@
     "title": "Portfolio Videos",
     "fields": [
         {
+            "key": "field_6ace51490190",
+            "label": "Body Copy",
+            "name": "body_copy",
+            "aria-label": "",
+            "type": "wysiwyg",
+            "instructions": "Short description shown under the title in the Portfolio grid lightbox and on this project's page.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "tabs": "all",
+            "toolbar": "basic",
+            "media_upload": 0,
+            "delay": 0
+        },
+        {
             "key": "field_6a8e024b7eaf",
             "label": "Videos",
             "name": "portfolio_videos",

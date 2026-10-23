@@ -76,6 +76,7 @@ html, body {
 
 .pixy-lightbox-inline-video {
     aspect-ratio: 16 / 9; /* fallback if the embed's real ratio couldn't be read */
+    background: #000; /* Vimeo's player is transparent, so any sub-pixel gap would show the white lightbox */
 
     iframe {
         display: block;
@@ -100,6 +101,7 @@ html, body {
 
 .pixy-single-video-embed {
     aspect-ratio: 16 / 9; /* fallback if the embed's real ratio couldn't be read */
+    background: #000;
 
     iframe {
         display: block;
@@ -127,4 +129,31 @@ html, body {
 .mil-counter-item {
     padding-top: 10px;
     padding-bottom: 66px;
+}
+
+.mil-mb30 {
+    margin-bottom: 0;
+}
+
+/* Vertical gap under each Portfolio grid tile (matches the 30px horizontal gutter). On the
+   tile wrapper rather than .mil-mb30, which is zeroed above for other parts of the site. */
+.portfolio-grid-item {
+    padding-bottom: 30px;
+}
+
+/* "Go to Project" button text: the theme-options CSS colors .mil-a2 text the same green as
+   the button background, which made the label invisible. */
+.pixy-lightbox-inline-cta .mil-btn {
+    color: #fff;
+}
+
+.client-logos {
+    .swiper-slide {
+        //max-width: 100px !important;
+    }
+
+    .swiper-slide-image {
+        max-height: 70px;
+        max-width: 170px;
+    }
 }

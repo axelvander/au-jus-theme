@@ -12,7 +12,7 @@ get_header();
 
 <?php while ( have_posts() ) : the_post(); ?>
 
-	<?php get_template_part( 'template-parts/intro' ); ?>
+	<?php get_template_part( 'template-parts/intro', 'portfolio' ); ?>
 
 	<?php $videos = get_field( 'portfolio_videos' ); ?>
 
@@ -29,7 +29,16 @@ get_header();
 				<?php endif; ?>
 				<div class="col-lg-8">
 					<div class="single-post-text">
-						<?php the_content(); ?>
+						<?php
+						// Body Copy ACF field (Video items); fall back to the post content for any
+						// other non-Elementor portfolio item that lands on this template.
+						$body_copy = get_field( 'body_copy' );
+						if ( $body_copy ) {
+							echo $body_copy;
+						} else {
+							the_content();
+						}
+						?>
 					</div>
 
 					<?php if ( $videos ) : ?>
@@ -45,7 +54,7 @@ get_header();
 							<h3 class="pixy-single-video-title"><?php echo esc_html( $video_row['title'] ); ?></h3>
 							<?php endif; ?>
 							<?php if ( ! empty( $video_row['description'] ) ) : ?>
-							<p class="pixy-single-video-description"><?php echo esc_html( $video_row['description'] ); ?></p>
+							<p class="pixy-single-video-description"><?php echo nl2br( esc_html( $video_row['description'] ) ); ?></p>
 							<?php endif; ?>
 						</div>
 						<?php endforeach; ?>

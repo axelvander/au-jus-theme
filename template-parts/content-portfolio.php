@@ -116,12 +116,13 @@ $show_goto_project = $featured_video ? count( $videos ) > 1 : $has_lightbox;
 	<div class="pixy-lightbox-inline-body">
 		<h1 class="pixy-lightbox-inline-title"><?php the_title(); ?></h1>
 		<?php
-		// skip for Elementor-built posts (e.g. VanMoof): the_content filter would render
-		// their entire page design here instead of a simple body of text.
-		$is_elementor_built = get_post_meta( get_the_ID(), '_elementor_edit_mode', true ) === 'builder';
-		if ( ! $is_elementor_built && get_the_content() ) :
+		// Body Copy is an ACF field (Video category items only). Reading it, rather than the
+		// post content, keeps Elementor-built items like VanMoof from dumping their whole
+		// page design into the lightbox.
+		$body_copy = get_field( 'body_copy' );
+		if ( $body_copy ) :
 		?>
-		<div class="pixy-lightbox-inline-content"><?php echo apply_filters( 'the_content', get_the_content() ); ?></div>
+		<div class="pixy-lightbox-inline-content"><?php echo $body_copy; ?></div>
 		<?php endif; ?>
 		<?php if ( $show_goto_project ) : ?>
 		<div class="pixy-lightbox-inline-cta">

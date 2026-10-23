@@ -52,11 +52,50 @@ function pixy_child_lightbox_infinite_scroll_fix() {
 add_action( 'wp_enqueue_scripts', 'pixy_child_lightbox_infinite_scroll_fix' );
 
 /**
+ * Vimeo reports sizes rounded to whole pixels (e.g. 426x240 = 1.775 rather than 16:9 = 1.7778).
+ * That sub-pixel mismatch leaves a hairline of the lightbox's white showing around the player,
+ * so treat anything within half a percent of 16:9 as exactly 16:9.
+ */
+function pixy_child_snap_ratio( $width, $height ) {
+	if ( $height > 0 && abs( ( $width / $height ) - ( 16 / 9 ) ) / ( 16 / 9 ) < 0.005 ) {
+		return '16 / 9';
+	}
+	return $width . ' / ' . $height;
+}
+
+/**
  * The real aspect ratio (as a CSS aspect-ratio value) of an ACF oEmbed field's rendered
  * <iframe> markup, read from the width/height oEmbed already put on it. Used to size video
  * containers to match instead of assuming every embed is 16:9.
  */
 function pixy_child_embed_aspect_ratio( $embed_html ) {
+	// Vimeo: WordPress's embed HTML sometimes carries a generic 400x300 size (4:3) that doesn't
+	// match the video, which leaves empty bands above/below it in the container. Ask Vimeo for the
+	// video's real dimensions instead, and cache the answer.
+	if ( $embed_html && preg_match( '#player\.vimeo\.com/video/(\d+)(?:\?h=([a-f0-9]+))?#i', $embed_html, $v ) ) {
+		$page_url  = 'https://vimeo.com/' . $v[1] . ( ! empty( $v[2] ) ? '/' . $v[2] : '' );
+		$cache_key = 'pixy_vimeo_ratio_v2_' . md5( $page_url );
+		$ratio     = get_transient( $cache_key );
+
+		if ( false === $ratio ) {
+			$ratio    = '';
+			$response = wp_remote_get( 'https://vimeo.com/api/oembed.json?url=' . rawurlencode( $page_url ), array( 'timeout' => 5 ) );
+			if ( ! is_wp_error( $response ) && 200 === wp_remote_retrieve_response_code( $response ) ) {
+				$data = json_decode( wp_remote_retrieve_body( $response ), true );
+				if ( ! empty( $data['width'] ) && ! empty( $data['height'] ) ) {
+					$ratio = pixy_child_snap_ratio( (int) $data['width'], (int) $data['height'] );
+				}
+			}
+			// keep a good answer for a week; retry a failed lookup after an hour
+			set_transient( $cache_key, $ratio, $ratio ? WEEK_IN_SECONDS : HOUR_IN_SECONDS );
+		}
+
+		if ( $ratio ) {
+			return $ratio;
+		}
+	}
+
+	// Anything else (YouTube, or if Vimeo couldn't be reached): the width/height oEmbed put on the iframe.
 	if ( $embed_html && preg_match( '/width="(\d+)"/', $embed_html, $w ) && preg_match( '/height="(\d+)"/', $embed_html, $h ) && (int) $h[1] > 0 ) {
 		return (int) $w[1] . ' / ' . (int) $h[1];
 	}
