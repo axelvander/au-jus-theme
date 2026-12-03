@@ -52,6 +52,17 @@ function pixy_child_lightbox_infinite_scroll_fix() {
 add_action( 'wp_enqueue_scripts', 'pixy_child_lightbox_infinite_scroll_fix' );
 
 /**
+ * Smooth continuous scrolling for the client logo carousel (the Elementor Image Carousel with the
+ * CSS class "client-logos"). The script does nothing on pages that don't have one.
+ */
+function pixy_child_client_logos_marquee() {
+	$file    = get_stylesheet_directory() . '/assets/js/client-logos-marquee.js';
+	$version = file_exists( $file ) ? filemtime( $file ) : wp_get_theme()->get( 'Version' );
+	wp_enqueue_script( 'pixy-child-client-logos-marquee', get_stylesheet_directory_uri() . '/assets/js/client-logos-marquee.js', array( 'jquery' ), $version, true );
+}
+add_action( 'wp_enqueue_scripts', 'pixy_child_client_logos_marquee' );
+
+/**
  * Vimeo reports sizes rounded to whole pixels (e.g. 426x240 = 1.775 rather than 16:9 = 1.7778).
  * That sub-pixel mismatch leaves a hairline of the lightbox's white showing around the player,
  * so treat anything within half a percent of 16:9 as exactly 16:9.
@@ -101,6 +112,42 @@ function pixy_child_embed_aspect_ratio( $embed_html ) {
 	}
 	return '';
 }
+
+/**
+ * [portfolio_filters] -- a row of category buttons for the Portfolio grid. Visitors can select
+ * several categories at once; the grid shows items from any of them. The buttons are built from
+ * the portfolio_categories taxonomy (empty categories are left out), and the script that filters
+ * the grid with Isotope only loads on pages that use the shortcode.
+ */
+function pixy_child_portfolio_filters_shortcode() {
+	$terms = get_terms( array(
+		'taxonomy'   => 'portfolio_categories',
+		'hide_empty' => true,
+	) );
+
+	if ( is_wp_error( $terms ) || empty( $terms ) ) {
+		return '';
+	}
+
+	$file    = get_stylesheet_directory() . '/assets/js/portfolio-filters.js';
+	$version = file_exists( $file ) ? filemtime( $file ) : wp_get_theme()->get( 'Version' );
+	wp_enqueue_script( 'pixy-child-portfolio-filters', get_stylesheet_directory_uri() . '/assets/js/portfolio-filters.js', array( 'jquery', 'isotope' ), $version, true );
+
+	ob_start();
+	?>
+	<div class="pixy-filters" role="group" aria-label="<?php echo esc_attr__( 'Filter portfolio by category', 'pixy-theme-child' ); ?>">
+		<button type="button" class="pixy-filter is-active" data-filter="*" aria-pressed="true"><?php echo esc_html__( 'All', 'pixy-theme-child' ); ?></button>
+		<?php foreach ( $terms as $term ) : ?>
+		<button type="button" class="pixy-filter" data-filter=".cat-<?php echo esc_attr( sanitize_html_class( $term->slug ) ); ?>" aria-pressed="false"><?php echo esc_html( $term->name ); ?></button>
+		<?php endforeach; ?>
+	</div>
+	<?php
+	return ob_get_clean();
+}
+add_shortcode( 'portfolio_filters', 'pixy_child_portfolio_filters_shortcode' );
+
+// Icon choice for each item of the Pixy "Services" Elementor widget (homepage "Flavor enhancers")
+require_once get_stylesheet_directory() . '/inc/elementor-services-icons.php';
 
 // Register the [what_year_is_it] shortcode
 function what_year_is_it_func() {

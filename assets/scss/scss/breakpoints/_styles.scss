@@ -119,13 +119,6 @@ html, body {
     margin: 8px 0 0;
 }
 
-/* Hide this container on the Contact page only. It's part of the shared footer
-   (Elementor template #339) and renders on every page, so it can't be targeted
-   by its own class alone -- page-id-1100 is WordPress's Contact page ID. */
-.page-id-1100 .elementor-element-a2ddc13 {
-    display: none !important;
-}
-
 .mil-counter-item {
     padding-top: 10px;
     padding-bottom: 66px;
@@ -147,6 +140,10 @@ html, body {
     color: #fff;
 }
 
+$client_logos_gap: 75px;  // space between logos
+$client_logos_fade: 80px; // width of the fade at each edge
+$client_logos_fade_opacity: 0.5; // opacity at the very edge (1 = no fade, 0 = fully faded out)
+
 .client-logos {
     .swiper-slide {
         //max-width: 100px !important;
@@ -155,5 +152,208 @@ html, body {
     .swiper-slide-image {
         max-height: 70px;
         max-width: 170px;
+    }
+
+    // Fade the logos out at the left and right edges
+    .swiper {
+        -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, $client_logos_fade_opacity) 0, #000 $client_logos_fade, #000 calc(100% - #{$client_logos_fade}), rgba(0, 0, 0, $client_logos_fade_opacity) 100%);
+        mask-image: linear-gradient(to right, rgba(0, 0, 0, $client_logos_fade_opacity) 0, #000 $client_logos_fade, #000 calc(100% - #{$client_logos_fade}), rgba(0, 0, 0, $client_logos_fade_opacity) 100%);
+    }
+
+    // Continuous scrolling. client-logos-marquee.js stops Elementor's slider, duplicates the
+    // logos once, and adds .is-marquee; the CSS animation then slides the track by exactly
+    // half its width (one full set of logos) in a loop, so it never visibly jumps.
+    .swiper.is-marquee {
+        .swiper-wrapper {
+            align-items: center;
+            width: max-content;
+            will-change: transform;
+            animation: client-logos-scroll var(--marquee-duration, 60s) linear infinite;
+        }
+
+        .swiper-slide {
+            flex: 0 0 auto;
+            width: auto;
+            margin-right: $client_logos_gap;
+        }
+
+        .swiper-slide-image {
+            width: auto;
+            height: auto;
+        }
+    }
+}
+
+@keyframes client-logos-scroll {
+    to {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+.sauzy_cf7 {
+    text-transform: uppercase;
+    font-weight: 500;
+    letter-spacing: 1px;
+
+    .wpcf7-submit {
+        background-color: $color_primary;
+    }
+
+    .wpcf7-spinner {
+        display: none;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 20px;
+    }
+
+    .wpcf7-textarea {
+        height: 140px;
+        line-height: 1.5;
+    }
+}
+
+/* Elementor's default Button widget, styled like the theme's .mil-btn and the contact form's
+   Submit button. Three classes deep so it beats Elementor's own .elementor-button and
+   .elementor-size-* rules (which load after this file); a button styled by hand in Elementor
+   uses an even more specific selector, so it still overrides this. */
+.elementor .elementor-widget-button .elementor-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 70px;
+    padding: 0 50px;
+    border: none;
+    border-radius: 70px;
+    background-color: $color_primary;
+    color: $color_gray_dark;
+    fill: $color_gray_dark;
+    font-family: "Outfit", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 100%;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: 0.4s cubic-bezier(0, 0, 0.3642, 1);
+
+    &:hover,
+    &:focus {
+        background-color: $color_primary;
+        color: $color_gray_dark;
+        fill: $color_gray_dark;
+        transform: scale(1.03);
+        filter: brightness(110%);
+    }
+
+    @media (max-width: 768px) {
+        height: 60px;
+        padding: 0 40px;
+    }
+}
+
+/* Compact variation of the Elementor button above, with reduced padding. Add the CSS class
+   "btn-compact" to the Button widget (Advanced tab > CSS Classes). One class more specific
+   than the base rule so it wins at every screen width. */
+.elementor .elementor-widget-button.btn-compact .elementor-button {
+    height: 54px;
+    padding: 0 30px;
+}
+
+/* Animated service icons, centered above each service on the Services page (HTML widgets with
+   the class "pixy-service-icon-widget"; the SVGs live in assets/images/services/) */
+.pixy-service-icon {
+    display: block;
+    margin: 0 auto;
+}
+
+/* Services page: each service column (container with the class "pixy-service-card") as a card */
+.e-con.pixy-service-card {
+    --padding-top: 40px;
+    --padding-bottom: 40px;
+    --padding-left: 30px;
+    --padding-right: 30px;
+    border: 1px solid $color_gray_light;
+    border-radius: 20px;
+
+    .mil-head3 {
+        text-align: center;
+    }
+
+    // the theme's 60px bottom margin on the service block, now that the card has its own padding
+    .mil-service-card-lg {
+        margin-bottom: 0;
+    }
+}
+
+/* Homepage "Flavor enhancers" list (Pixy Services widget): service icon to the left of an item
+   that has one chosen (inc/elementor-services-icons.php); above the text on phones */
+.mil-services-list .mil-service-item.has-icon {
+    .pixy-service-item-icon {
+        flex: 0 0 auto;
+        margin-right: 25px;
+
+        img {
+            display: block;
+            width: 120px;
+            height: 120px;
+        }
+    }
+
+    .mil-item-text {
+        flex: 1 1 auto;
+        width: auto;
+    }
+
+    @media (max-width: 768px) {
+        .pixy-service-item-icon {
+            margin: 0 0 20px;
+        }
+    }
+}
+
+/* Portfolio category filter bar ([portfolio_filters] shortcode) */
+.pixy-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.pixy-filter {
+    appearance: none;
+    border: 0;
+    border-radius: 70px;
+    padding: 0 28px;
+    height: 44px;
+    background-color: $color_gray_light;
+    color: $color_gray_dark;
+    font-family: "Outfit", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    line-height: 100%;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.4s cubic-bezier(0, 0, 0.3642, 1);
+
+    &:hover {
+        filter: brightness(95%);
+    }
+
+    &.is-active {
+        background-color: $color_primary;
+
+        &:hover {
+            background-color: $color_primary_hover;
+            filter: none;
+        }
+    }
+
+    &:focus-visible {
+        outline: 2px solid $color_gray_dark;
+        outline-offset: 2px;
     }
 }

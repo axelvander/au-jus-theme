@@ -125,13 +125,6 @@ html, body {
   margin: 8px 0 0;
 }
 
-/* Hide this container on the Contact page only. It's part of the shared footer
-   (Elementor template #339) and renders on every page, so it can't be targeted
-   by its own class alone -- page-id-1100 is WordPress's Contact page ID. */
-.page-id-1100 .elementor-element-a2ddc13 {
-  display: none !important;
-}
-
 .mil-counter-item {
   padding-top: 10px;
   padding-bottom: 66px;
@@ -156,4 +149,215 @@ html, body {
 .client-logos .swiper-slide-image {
   max-height: 70px;
   max-width: 170px;
+}
+.client-logos .swiper {
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.5) 0, #000 80px, #000 calc(100% - 80px), rgba(0, 0, 0, 0.5) 100%);
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.5) 0, #000 80px, #000 calc(100% - 80px), rgba(0, 0, 0, 0.5) 100%);
+}
+.client-logos .swiper.is-marquee .swiper-wrapper {
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  width: -webkit-max-content;
+  width: -moz-max-content;
+  width: max-content;
+  will-change: transform;
+  -webkit-animation: client-logos-scroll var(--marquee-duration, 60s) linear infinite;
+          animation: client-logos-scroll var(--marquee-duration, 60s) linear infinite;
+}
+.client-logos .swiper.is-marquee .swiper-slide {
+  -webkit-box-flex: 0;
+      -ms-flex: 0 0 auto;
+          flex: 0 0 auto;
+  width: auto;
+  margin-right: 75px;
+}
+.client-logos .swiper.is-marquee .swiper-slide-image {
+  width: auto;
+  height: auto;
+}
+
+@-webkit-keyframes client-logos-scroll {
+  to {
+    -webkit-transform: translate3d(-50%, 0, 0);
+            transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes client-logos-scroll {
+  to {
+    -webkit-transform: translate3d(-50%, 0, 0);
+            transform: translate3d(-50%, 0, 0);
+  }
+}
+.sauzy_cf7 {
+  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+.sauzy_cf7 .wpcf7-submit {
+  background-color: #fbb75b;
+}
+.sauzy_cf7 .wpcf7-spinner {
+  display: none;
+}
+.sauzy_cf7 label {
+  display: block;
+  margin-bottom: 20px;
+}
+.sauzy_cf7 .wpcf7-textarea {
+  height: 140px;
+  line-height: 1.5;
+}
+
+/* Elementor's default Button widget, styled like the theme's .mil-btn and the contact form's
+   Submit button. Three classes deep so it beats Elementor's own .elementor-button and
+   .elementor-size-* rules (which load after this file); a button styled by hand in Elementor
+   uses an even more specific selector, so it still overrides this. */
+.elementor .elementor-widget-button .elementor-button {
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  height: 70px;
+  padding: 0 50px;
+  border: none;
+  border-radius: 70px;
+  background-color: #fbb75b;
+  color: #353639;
+  fill: #353639;
+  font-family: "Outfit", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 100%;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-transition: 0.4s cubic-bezier(0, 0, 0.3642, 1);
+  transition: 0.4s cubic-bezier(0, 0, 0.3642, 1);
+}
+.elementor .elementor-widget-button .elementor-button:hover, .elementor .elementor-widget-button .elementor-button:focus {
+  background-color: #fbb75b;
+  color: #353639;
+  fill: #353639;
+  -webkit-transform: scale(1.03);
+          transform: scale(1.03);
+  -webkit-filter: brightness(110%);
+          filter: brightness(110%);
+}
+@media (max-width: 768px) {
+  .elementor .elementor-widget-button .elementor-button {
+    height: 60px;
+    padding: 0 40px;
+  }
+}
+
+/* Compact variation of the Elementor button above, with reduced padding. Add the CSS class
+   "btn-compact" to the Button widget (Advanced tab > CSS Classes). One class more specific
+   than the base rule so it wins at every screen width. */
+.elementor .elementor-widget-button.btn-compact .elementor-button {
+  height: 54px;
+  padding: 0 30px;
+}
+
+/* Animated service icons, centered above each service on the Services page (HTML widgets with
+   the class "pixy-service-icon-widget"; the SVGs live in assets/images/services/) */
+.pixy-service-icon {
+  display: block;
+  margin: 0 auto;
+}
+
+/* Services page: each service column (container with the class "pixy-service-card") as a card */
+.e-con.pixy-service-card {
+  --padding-top: 40px;
+  --padding-bottom: 40px;
+  --padding-left: 30px;
+  --padding-right: 30px;
+  border: 1px solid #D8D8D8;
+  border-radius: 20px;
+}
+.e-con.pixy-service-card .mil-head3 {
+  text-align: center;
+}
+.e-con.pixy-service-card .mil-service-card-lg {
+  margin-bottom: 0;
+}
+
+/* Homepage "Flavor enhancers" list (Pixy Services widget): service icon to the left of an item
+   that has one chosen (inc/elementor-services-icons.php); above the text on phones */
+.mil-services-list .mil-service-item.has-icon .pixy-service-item-icon {
+  -webkit-box-flex: 0;
+      -ms-flex: 0 0 auto;
+          flex: 0 0 auto;
+  margin-right: 25px;
+}
+.mil-services-list .mil-service-item.has-icon .pixy-service-item-icon img {
+  display: block;
+  width: 120px;
+  height: 120px;
+}
+.mil-services-list .mil-service-item.has-icon .mil-item-text {
+  -webkit-box-flex: 1;
+      -ms-flex: 1 1 auto;
+          flex: 1 1 auto;
+  width: auto;
+}
+@media (max-width: 768px) {
+  .mil-services-list .mil-service-item.has-icon .pixy-service-item-icon {
+    margin: 0 0 20px;
+  }
+}
+
+/* Portfolio category filter bar ([portfolio_filters] shortcode) */
+.pixy-filters {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+
+.pixy-filter {
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
+  border: 0;
+  border-radius: 70px;
+  padding: 0 28px;
+  height: 44px;
+  background-color: #D8D8D8;
+  color: #353639;
+  font-family: "Outfit", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  line-height: 100%;
+  text-transform: uppercase;
+  cursor: pointer;
+  -webkit-transition: 0.4s cubic-bezier(0, 0, 0.3642, 1);
+  transition: 0.4s cubic-bezier(0, 0, 0.3642, 1);
+}
+.pixy-filter:hover {
+  -webkit-filter: brightness(95%);
+          filter: brightness(95%);
+}
+.pixy-filter.is-active {
+  background-color: #fbb75b;
+}
+.pixy-filter.is-active:hover {
+  background-color: #ffc36f;
+  -webkit-filter: none;
+          filter: none;
+}
+.pixy-filter:focus-visible {
+  outline: 2px solid #353639;
+  outline-offset: 2px;
 }

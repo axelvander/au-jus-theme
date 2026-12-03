@@ -14,9 +14,12 @@
 //taxonomy
 $current_categories = get_the_terms( get_the_ID(), 'portfolio_categories' );
 $categories = [];
+$category_classes = '';
 if ( $current_categories && ! is_wp_error( $current_categories ) ) {
 	foreach ( $current_categories as $key => $value ) {
 		$categories[] = $value->name;
+		// one class per category (cat-video, cat-website, ...) for the Portfolio filter bar
+		$category_classes .= ' cat-' . sanitize_html_class( $value->slug );
 	}
 }
 $cat_string = implode( ',', $categories );
@@ -81,7 +84,7 @@ $show_goto_project = $featured_video ? count( $videos ) > 1 : $has_lightbox;
 
 ?>
 
-<div class="portfolio-grid-item <?php echo esc_attr( $col_classes ); ?>">
+<div class="portfolio-grid-item <?php echo esc_attr( $col_classes . $category_classes ); ?>">
 
 	<div class="mil-work-card<?php if ( $stylish_ui ) : ?> mil-stl<?php endif; ?> mil-mb30">
 		<div class="mil-cover mil-<?php echo esc_attr( $preview_size ); ?> mil-up">

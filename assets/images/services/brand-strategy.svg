@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" fill="none" stroke="#353639" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Brand Strategy: target, the arrow flies in and hits the bullseye. Frame 1 shows for 1s, frame 2 for 4s, then it loops. -->
+  <circle cx="56" cy="66" r="32"/>
+  <circle cx="56" cy="66" r="21"/>
+  <circle cx="56" cy="66" r="10" fill="#fbb75b"/>
+  <g><animate attributeName="opacity" values="1;0" keyTimes="0;0.2" dur="5s" calcMode="discrete" repeatCount="indefinite"/>
+    <g transform="translate(20 -20)">
+      <line x1="56" y1="66" x2="80" y2="42"/>
+      <path d="M56 66 L57.4 59 L63 64.6 Z"/>
+      <path d="M80 42 L80 35 M80 42 L87 42 M76 46 L76 39 M76 46 L83 46"/>
+    </g>
+  </g>
+  <g opacity="0"><animate attributeName="opacity" values="0;1" keyTimes="0;0.2" dur="5s" calcMode="discrete" repeatCount="indefinite"/>
+    <line x1="56" y1="66" x2="80" y2="42"/>
+    <path d="M80 42 L80 35 M80 42 L87 42 M76 46 L76 39 M76 46 L83 46"/>
+  </g>
+</svg>
